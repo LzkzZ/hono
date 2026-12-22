@@ -9,29 +9,29 @@ locals:
 
 rules:
   - purpose: "Routine TypeScript changes under 200 diff lines can fast-track when code review passes."
-    paths: ["**", "!.code-approval/**"]
+    paths: ["**", "!.codeguard/**"]
     verdict:
-      code-approval: comments
+      code-merge: comments
       seats: 2
     override:
-      - if: "code-approval/code_review = pass AND pr/diff_lines <= 200"
+      - if: "code-merge/code_review = pass AND pr/diff_lines <= 200"
         purpose: "Fast-track small, clean PRs"
         verdict:
-          code-approval: approves
+          code-merge: approves
           seats: 1
 
   - purpose: "Core framework runtime files (hono-base/context) require an independent human reviewer."
     paths: ["src/hono-base.ts", "src/context.ts"]
     advisory:
-      - "code-approval/code_review"
+      - "code-merge/code_review"
     verdict:
-      code-approval: comments
+      code-merge: comments
       seats:
         - "@independent_human"
 
   - purpose: "Approval policy changes require an independent human reviewer."
-    paths: [".code-approval/**"]
+    paths: ["**/.codeguard/**"]
     verdict:
-      code-approval: comments
+      code-merge: comments
       seats:
         - "@independent_human"
